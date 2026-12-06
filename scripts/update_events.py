@@ -31,10 +31,6 @@ for block in re.sub(r'\r?\n[ \t]', '', raw).split("BEGIN:VEVENT")[1:]:
         continue
 
     event_title = re.sub(r"^\[PUBLIC\]\s*", "", title.group(1), flags=re.I).replace("\\,", ",").strip()
-    # The Club confirmed 6 p.m. for this occurrence after the calendar was entered.
-    if event_title == "Hanukkah Menorah Lighting" and dt.date().isoformat() == "2026-12-09":
-        dt = dt.replace(hour=18, minute=0, second=0)
-
     if today <= dt.date() <= limit:
         events.append({
             "audience": "public",
