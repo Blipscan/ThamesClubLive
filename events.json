@@ -2,15 +2,6 @@
   {
     "audience": "public",
     "public_approved": true,
-    "title": "Staff Christmas Party in the Pub",
-    "date": "2026-12-08",
-    "displayDate": "Tuesday, December 8, 2026",
-    "time": "5:00 PM",
-    "description": ""
-  },
-  {
-    "audience": "public",
-    "public_approved": true,
     "title": "Hanukkah Menorah Lighting",
     "date": "2026-12-09",
     "displayDate": "Wednesday, December 9, 2026",
@@ -96,6 +87,15 @@
     "date": "2027-01-05",
     "displayDate": "Tuesday, January 5, 2027",
     "time": "5:00 PM",
+    "description": ""
+  },
+  {
+    "audience": "public",
+    "public_approved": true,
+    "title": "Club Manager Office Hours",
+    "date": "2027-01-08",
+    "displayDate": "Friday, January 8, 2027",
+    "time": "7:00 AM",
     "description": ""
   }
 ]
