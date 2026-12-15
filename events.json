@@ -88,5 +88,14 @@
     "displayDate": "Tuesday, January 12, 2027",
     "time": "6:00 PM",
     "description": ""
+  },
+  {
+    "audience": "public",
+    "public_approved": true,
+    "title": "Reserved for ESCO Meeting",
+    "date": "2027-01-14",
+    "displayDate": "Thursday, January 14, 2027",
+    "time": "1:00 PM",
+    "description": ""
   }
 ]
