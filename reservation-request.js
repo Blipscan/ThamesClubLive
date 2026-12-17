@@ -78,7 +78,9 @@
     $('#tc-terms').textContent=event.terms|| (registration?'I understand this registration request is subject to confirmation.':event.noReservation||event.reservationStatus==='unknown'?'I understand this is an attendance note or inquiry.':'I understand this is a reservation request, subject to confirmation. Late cancellations and no-shows will be charged.');
     const collectPayment=!registration&&!event.noReservation&&event.reservationStatus!=='unknown';
     $('#tc-payment-label').hidden=!collectPayment;form.elements.payment.required=collectPayment;
-    form.hidden=false;$('#tc-prepared').hidden=true;$('#tc-errors').hidden=true;refreshAttendees();dialog.showModal();document.body.classList.add('tc-modal-open');form.elements.member.focus();
+    const early=event.key==='winter-blues-2027-01-29'&&today()<'2026-12-30';
+    if(early)$('#tc-event-policy').textContent='Reservations for this luncheon open December 30, 2026. Please return then to submit your request.';
+    form.hidden=early;$('#tc-prepared').hidden=true;$('#tc-errors').hidden=true;refreshAttendees();dialog.showModal();document.body.classList.add('tc-modal-open');if(early)dialog.querySelector('.tc-close').focus();else form.elements.member.focus();
   }
   window.TCReservationForm={open:(details,trigger)=>open(null,trigger,details)};
   document.addEventListener('click', e=>{const link=e.target.closest('.event-flyer-art');if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const figure=link.closest('.event-flyer');if(!figure||figure.hidden)return;e.preventDefault();open(figure,link);});
@@ -134,7 +136,7 @@
   function enhance(){document.querySelectorAll('.event-flyer-art').forEach(a=>{a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-label','Open event details and request form');});}
   enhance();openFromEmail();const gallery=document.querySelector('.event-flyers');if(gallery)new MutationObserver(()=>{enhance();openFromEmail();}).observe(gallery,{childList:true});
   form.addEventListener('submit',async e=>{
-    e.preventDefault();if(form.querySelector('button[type=submit]').disabled)return;refreshAttendees();
+    e.preventDefault();if(form.hidden||form.querySelector('button[type=submit]').disabled)return;refreshAttendees();
     if(!form.checkValidity()){$('#tc-errors').hidden=false;$('#tc-errors').textContent='Please complete the required fields marked * and correct any highlighted items. Your entries have been kept.';form.reportValidity();return;}
     const member=line(form.elements.member.value),email=form.elements.email.value.trim();
     if(!member||!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)){$('#tc-errors').hidden=false;$('#tc-errors').textContent='Please enter your name and a valid email address.';return;}

@@ -14,7 +14,18 @@
     if(e.image_type==='application/pdf')link.textContent='View full event flyer (PDF)';else{const img=document.createElement('img');img.src=url.href;img.alt=e.title;img.decoding='async';link.append(img)}
     const caption=document.createElement('figcaption'),time=document.createElement('time');time.dateTime=e.event_date;time.textContent=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(e.event_date+'T12:00:00Z'))+(e.event_time?' · '+e.event_time:'');caption.append(time,document.createTextNode(e.title));f.append(link,caption);
    }
-   const {figure,...details}=e;f.dataset.reservation=JSON.stringify(details);f.dataset.approval='approved';f.hidden=false;f.id='event-'+e.id;fragment.append(f);
+   const {figure,...details}=e;f.dataset.reservation=JSON.stringify(details);f.dataset.approval='approved';f.hidden=false;f.id='event-'+e.id;const link=f.querySelector('.event-flyer-art');
+   if(gallery.classList.contains('flyers')){
+     const date=document.createElement('small'),title=document.createElement('strong'),info=document.createElement('span');
+     date.className='date';date.textContent=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(e.event_date+'T12:00:00Z'))+' · '+(e.event_time||'');
+     title.textContent=e.title;info.textContent=[e.price,e.notes].filter(Boolean).join(' · ');
+     f.querySelector('figcaption')?.remove();f.append(date,title,info);
+   }
+   if(link&&e.reservations_required!==false&&e.reservation_status==='required'){
+     const btn=document.createElement('button');btn.className='ask';btn.type='button';btn.textContent='Request reservation';btn.setAttribute('aria-label','Request reservation for '+e.title);btn.setAttribute('aria-haspopup','dialog');btn.onclick=()=>link.click();f.append(btn);
+     if(e.id==='winter-blues-2027-01-29'&&TCEvents.day()<'2026-12-30'){const note=document.createElement('small');note.textContent='Reservations open December 30';f.insertBefore(note,btn)}
+   }
+   fragment.append(f);
   }
   gallery.replaceChildren(fragment);gallery.hidden=!gallery.children.length;hint.hidden=gallery.hidden;status.textContent=gallery.hidden?'No upcoming approved event flyers are listed.':'';gallery.dataset.state=events.length?'ready':'empty';
   document.querySelectorAll('[data-event-change]').forEach(n=>{n.hidden=!events.some(e=>e.event_date===n.dataset.eventChange)});
