@@ -1,7 +1,7 @@
 {
   "generator_version": 1,
-  "schedule_sha256": "5393400f10abff04b3440d4ba34de879d7a8ea2f8df401f3bd1e6bd114abbdf7",
-  "updated": "October 23, 2026 03:55 PM ET",
+  "schedule_sha256": "00c9d4b0e77417307c462213de92601aa1b54198cc158bfa8fe40f30cae9c9f4",
+  "updated": "December 17, 2026 08:49 PM ET",
   "match_count": 60,
   "bowling_nights": 60,
   "source": "https://duckpin-manager-production.up.railway.app/api/data"
