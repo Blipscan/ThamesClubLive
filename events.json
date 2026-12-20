@@ -65,6 +65,15 @@
   {
     "audience": "public",
     "public_approved": true,
+    "title": "Private meeting in Presidents Room",
+    "date": "2027-01-09",
+    "displayDate": "Saturday, January 9, 2027",
+    "time": "10:00 AM",
+    "description": ""
+  },
+  {
+    "audience": "public",
+    "public_approved": true,
     "title": "Reserved for ECSO Board Meeting",
     "date": "2027-01-12",
     "displayDate": "Tuesday, January 12, 2027",
