@@ -97,5 +97,14 @@
     "displayDate": "Wednesday, January 20, 2027",
     "time": "2:00 PM",
     "description": ""
+  },
+  {
+    "audience": "public",
+    "public_approved": true,
+    "title": "Monthly Luncheon “Winter Blues”",
+    "date": "2027-01-29",
+    "displayDate": "Friday, January 29, 2027",
+    "time": "11:30 AM",
+    "description": ""
   }
 ]
